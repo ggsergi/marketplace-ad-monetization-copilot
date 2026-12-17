@@ -73,3 +73,31 @@ Staging son vistas: crearlas no escanea datos. El coste está en los tests (`uni
 
 ## Fuera del sprint
 Intermediate, marts, staging de destacados (sprint 2) y las preguntas abiertas de la spec 01 (moneda de precios, subastas sin pujas).
+
+---
+
+## Estado (17/12/2026)
+
+| # | Historia | Estado | Commit |
+|---|---|---|---|
+| 1.1 | Esqueleto dbt + conexión | Hecha (`dbt debug` OK) | 97f57d8 |
+| 1.2 | Sources + freshness | Hecha (WARN en las 4 tablas) | 6a2eb9f |
+| 1.3 | 4 modelos de staging | Hecha (4 vistas en `dbt_sergi_staging`) | b2ea2a1 |
+| 1.4 | YAML de modelos + tests genéricos | **Siguiente** | — |
+| 1.5 | Tests singulares | Pendiente | — |
+| 1.6 | Build, validación y reporte | Pendiente | — |
+| 1.7 | README mínimo | Pendiente | — |
+
+**Decisiones tomadas durante el sprint**
+- Motor: dbt Fusion 2.0 (local, sin dbt platform). MetricFlow irá aparte en un .venv con Python 3.12 (sprint 3). BRIEF §4 y §7 actualizados.
+- Datasets: base `dbt_sergi` (EU), uno por capa vía `+schema` → `dbt_sergi_staging`, `dbt_sergi_intermediate`, `dbt_sergi_marts`.
+- Auth: oauth (`gcloud auth application-default login`). Profile en `~/.dbt/profiles.yml`.
+- Tipos raw ya correctos (comprobado en `INFORMATION_SCHEMA`): sin casts en staging.
+- Spec 01: añadidos `not_null` en `impressions.auction_id`, `impressions.bid_id`, `clicks.impression_id`. `accepted_values` de `bid_status` con severidad error.
+- Recuento staging = raw (criterio 3): consulta manual reportada, sin test nuevo.
+- `loaded_at` cubre del 02/08 al 30/09/2026 (carga diaria simulada); el WARN de freshness es el esperado.
+
+**Para retomar (historia 1.4)**
+1. Crear `models/staging/ad_funnel/_ad_funnel__models.yml`: descripciones que empiezan por "Una fila por ..." y los tests de la tabla de la spec 01.
+2. `dbt parse` sin errores.
+3. Estimar bytes de los tests y avisar a Sergi antes de ejecutarlos.
