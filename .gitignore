@@ -1,0 +1,18 @@
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+
+# Secrets: never commit credentials or connection profiles
+.env
+profiles.yml
+
+# JSON files (service account keys, dbt artifacts). Add explicit exceptions with !path if needed
+*.json
+
+# Python
+.venv/
+__pycache__/
+
+# Local working agreements (not versioned)
+CLAUDE.local.md
