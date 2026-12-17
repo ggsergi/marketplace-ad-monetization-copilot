@@ -73,10 +73,10 @@ click_id, impression_id, auction_id, ad_unit_id, campaign_id, click_ts → click
 | bids | auction_id | not_null, relationships → requests.auction_id |
 | bids | bid_status | accepted_values [won, lost, below_floor, timeout] |
 | impressions | impression_id | unique, not_null |
-| impressions | auction_id | unique (máx. 1 impresión por subasta), relationships → requests |
-| impressions | bid_id | relationships → bids.bid_id |
+| impressions | auction_id | unique (máx. 1 impresión por subasta), not_null, relationships → requests |
+| impressions | bid_id | not_null, relationships → bids.bid_id |
 | clicks | click_id | unique, not_null |
-| clicks | impression_id | unique (máx. 1 clic por impresión), relationships → impressions |
+| clicks | impression_id | unique (máx. 1 clic por impresión), not_null, relationships → impressions |
 
 Tests singulares:
 - `assert_max_one_won_bid_per_auction`: devuelve las subastas con más de 1 puja `won`. Severidad: error.
