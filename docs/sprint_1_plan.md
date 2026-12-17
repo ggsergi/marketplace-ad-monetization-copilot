@@ -101,3 +101,6 @@ Intermediate, marts, staging de destacados (sprint 2) y las preguntas abiertas d
 1. Crear `models/staging/ad_funnel/_ad_funnel__models.yml`: descripciones que empiezan por "Una fila por ..." y los tests de la tabla de la spec 01.
 2. `dbt parse` sin errores.
 3. Estimar bytes de los tests y avisar a Sergi antes de ejecutarlos.
+
+**Pregunta pendiente para Sergi (antes de 1.4)**
+- Idioma de las `description`: el BRIEF pide YAML en inglés, pero la spec 01 dice que empiecen por "Una fila por ...". ¿"One row per ..." en inglés, o en español?
