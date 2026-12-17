@@ -82,7 +82,7 @@ Tests singulares:
 - `assert_max_one_won_bid_per_auction`: devuelve las subastas con más de 1 puja `won`. Severidad: error.
 - `assert_impression_bid_is_won`: devuelve impresiones cuyo `bid_id` no tiene estado `won`. Severidad: warn.
 
-Cada modelo lleva en el YAML una `description` que empieza por su grain ("Una fila por ...").
+Cada modelo lleva en el YAML una `description` en inglés que empieza por su grain: "One row per ..." (p. ej. "One row per auction.").
 
 ## Criterios de aceptación
 1. `dbt build --select staging.ad_funnel` termina sin errores.

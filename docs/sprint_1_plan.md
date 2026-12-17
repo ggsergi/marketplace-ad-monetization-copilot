@@ -98,9 +98,9 @@ Intermediate, marts, staging de destacados (sprint 2) y las preguntas abiertas d
 - `loaded_at` cubre del 02/08 al 30/09/2026 (carga diaria simulada); el WARN de freshness es el esperado.
 
 **Para retomar (historia 1.4)**
-1. Crear `models/staging/ad_funnel/_ad_funnel__models.yml`: descripciones que empiezan por "Una fila por ..." y los tests de la tabla de la spec 01.
+1. Crear `models/staging/ad_funnel/_ad_funnel__models.yml`: descripciones en inglés que empiezan por "One row per ..." y los tests de la tabla de la spec 01.
 2. `dbt parse` sin errores.
 3. Estimar bytes de los tests y avisar a Sergi antes de ejecutarlos.
 
-**Pregunta pendiente para Sergi (antes de 1.4)**
-- Idioma de las `description`: el BRIEF pide YAML en inglés, pero la spec 01 dice que empiecen por "Una fila por ...". ¿"One row per ..." en inglés, o en español?
+**Pregunta resuelta**
+- Idioma de las `description`: en inglés, empezando por "One row per ...". Spec 01 actualizada.
