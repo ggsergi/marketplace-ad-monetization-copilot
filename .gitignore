@@ -16,3 +16,4 @@ __pycache__/
 
 # Local working agreements (not versioned)
 CLAUDE.local.md
+dbt_internal_packages/
