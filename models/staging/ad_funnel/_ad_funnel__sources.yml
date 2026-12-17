@@ -1,0 +1,21 @@
+sources:
+  - name: raw
+    description: Synthetic raw data of a car marketplace (ads, listings, events, experiments). Loaded on 2026-11-19.
+    database: adtech-auction-analytics
+    schema: raw_product_analytics
+
+    # Data is a one-off load, so freshness is expected to WARN (never ERROR)
+    config:
+      loaded_at_field: loaded_at
+      freshness:
+        warn_after: {count: 24, period: hour}
+
+    tables:
+      - name: raw_ad_requests
+        description: One row per auction (ad request).
+      - name: raw_ad_bids
+        description: One row per bid (0 to 13 bids per auction).
+      - name: raw_ad_impressions
+        description: One row per impression (0 or 1 per auction).
+      - name: raw_ad_clicks
+        description: One row per click (0 or 1 per impression).
