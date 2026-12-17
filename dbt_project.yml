@@ -1,0 +1,26 @@
+name: marketplace_ad_monetization
+version: "1.0.0"
+
+# Connection lives in ~/.dbt/profiles.yml (never in this repo)
+profile: marketplace_ad_monetization
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+analysis-paths: ["analyses"]
+snapshot-paths: ["snapshots"]
+
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  marketplace_ad_monetization:
+    # One BigQuery dataset per layer, built on the base dataset (dbt_sergi):
+    # dbt_sergi_staging, dbt_sergi_intermediate, dbt_sergi_marts
+    staging:
+      +schema: staging
+      +materialized: view   # staging = rename/type only, no storage cost
+    intermediate:
+      +schema: intermediate
+    marts:
+      +schema: marts
