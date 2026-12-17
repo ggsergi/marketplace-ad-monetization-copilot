@@ -52,6 +52,7 @@ Proyecto GCP `adtech-auction-analytics`, dataset `raw_product_analytics`. Grain 
 raw (BigQuery) → staging → intermediate → marts → semantic layer (MetricFlow) → agente (MCP) → guardrails + aprobación humana
 ```
 
+- **Motor:** dbt Fusion engine (local, sin dbt platform) + MetricFlow local en .venv Python 3.12. Fusion construye modelos y tests; MetricFlow se instala aparte en el sprint 3 (no soporta Python 3.14).
 - **Staging:** 1 modelo por tabla raw, mismo grain, solo renombrar/tipar. Materialización `view`.
 - **Intermediate:** agregar ANTES de unir (p. ej. pujas → subasta, clics → impresión). Nunca unir tablas con grains distintos sin agregar.
 - **Marts (borrador, se concreta en specs):**
@@ -60,7 +61,7 @@ raw (BigQuery) → staging → intermediate → marts → semantic layer (Metric
   - `mart_floor_analysis` — distribución de pujas por tramo de precio frente al floor (simulación tipo bid landscape).
   - `mart_listing_promotions_daily` — ingresos de destacados por producto y día.
 - **Capa semántica:** métricas definidas en MetricFlow + `docs/metrics.md` (definición, numerador, denominador, exclusiones, owner).
-- **Agente copiloto (interno):** consulta solo métricas de la capa semántica, nunca SQL libre sobre tablas. Integración con un **servidor MCP propio y mínimo en Python que envuelve MetricFlow (`mf`) sobre dbt Core**. Sin dbt Cloud.
+- **Agente copiloto (interno):** consulta solo métricas de la capa semántica, nunca SQL libre sobre tablas. Integración con un **servidor MCP propio y mínimo en Python que envuelve MetricFlow (`mf`) local**. Sin dbt platform.
 - **Agente vendedor (externo, sprint 6):** un agente de venta mínimo inspirado en **AdCP** (Advertising Context Protocol, construido sobre MCP) que describe el inventario del marketplace a agentes compradores usando las mismas métricas gobernadas. Leer la especificación pública de AdCP antes de implementarlo y proponer el alcance mínimo.
 
 ## 5. Calidad y gobernanza
