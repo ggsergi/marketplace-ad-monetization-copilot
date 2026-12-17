@@ -49,7 +49,7 @@ tests/
 ## Fuentes
 - Source `raw` → database `adtech-auction-analytics`, schema `raw_product_analytics`.
 - Tablas: raw_ad_requests, raw_ad_bids, raw_ad_impressions, raw_ad_clicks.
-- Frescura: `loaded_at_field: loaded_at`, `warn_after: 24 hours`. Se espera WARN (datos cargados el 19/11/2026): es correcto.
+- Frescura: `loaded_at_field: loaded_at`, `warn_after: 24 hours`. Se espera WARN: los datos cubren del 02/08 al 30/09/2026, con una carga simulada por día en `loaded_at`. Es correcto.
 
 ## Modelos y columnas
 **stg_ad_funnel__requests** — 1 fila por subasta

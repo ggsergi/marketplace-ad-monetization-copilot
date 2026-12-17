@@ -90,7 +90,7 @@ raw (BigQuery) → staging → intermediate → marts → semantic layer (Metric
 
 **MVP presentable:** sprints 1–3 + README. Si falta tiempo, se recorta desde el final (el agente vendedor AdCP es lo primero que se recorta).
 
-**Stack decidido:** dbt Core (sin dbt Cloud), MetricFlow en local, MCP propio en Python. Pregúntame antes de añadir cualquier otra herramienta.
+**Stack decidido:** dbt Fusion engine (local, sin dbt platform) + MetricFlow local en .venv Python 3.12, MCP propio en Python. Pregúntame antes de añadir cualquier otra herramienta.
 
 ## 8. Repo y seguridad
 

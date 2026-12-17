@@ -1,10 +1,10 @@
 sources:
   - name: raw
-    description: Synthetic raw data of a car marketplace (ads, listings, events, experiments). Loaded on 2026-11-19.
+    description: Synthetic raw data of a car marketplace (ads, listings, events, experiments). Covers 2026-08-02 to 2026-09-30, one simulated daily load in loaded_at.
     database: adtech-auction-analytics
     schema: raw_product_analytics
 
-    # Data is a one-off load, so freshness is expected to WARN (never ERROR)
+    # Static synthetic data (last loaded_at 2026-09-30), so freshness is expected to WARN (never ERROR)
     config:
       loaded_at_field: loaded_at
       freshness:
