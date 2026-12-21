@@ -59,7 +59,7 @@ raw (BigQuery) → staging → intermediate → marts (dbt) → análisis de pri
   - `fct_ad_auctions` — 1 fila por subasta con todo el embudo, `billable_revenue`, `won_bid_value` y `unrendered_revenue_loss`. Test `unique` en `auction_id`.
   - `mart_ad_yield_daily` — ad unit × día: requests, fill rate, impresiones, billable_revenue, eCPM, RPM, floor medio, bid density, viewability, timeout rate, unrendered rate.
   - `mart_listing_promotions_daily` (sprint 4) — ingresos de destacados por producto y día.
-- **Análisis de pricing:** carpeta `analysis/` con un notebook de Python (o SQL) por lección del laboratorio, leyendo de los marts. Python en un `.venv` con Python 3.12.
+- **Análisis de pricing:** carpeta `analysis/` con un notebook de Python (o SQL) por lección del laboratorio, leyendo de los marts. Python en un `.venv` con Python 3.13.
 - **Memos de decisión:** carpeta `docs/memos/`, una página por lección: hallazgo, recomendación, riesgo y cómo se validaría con un experimento.
 - **Aparcado para el final (opcional):** capa semántica con MetricFlow, agente supervisado vía MCP y agente vendedor AdCP. No construir nada de esto salvo que Sergi lo pida.
 
@@ -92,7 +92,7 @@ raw (BigQuery) → staging → intermediate → marts (dbt) → análisis de pri
 
 **Cómo funcionan los sprints 3-5:** Sergi aprende cada lección con su profesor (fuera del repo) y escribe una spec corta por lección. Claude Code implementa el notebook y los gráficos; Sergi escribe el memo de decisión. No adelantes análisis que no estén en una spec.
 
-**Stack decidido:** dbt Fusion (local, sin dbt platform) para modelos y tests; Python 3.12 en `.venv` para los análisis. Pregúntame antes de añadir cualquier otra herramienta o paquete.
+**Stack decidido:** dbt Fusion (local, sin dbt platform) para modelos y tests; Python 3.13 en `.venv` para los análisis (pandas, matplotlib, google-cloud-bigquery, db-dtypes, pyarrow, ipykernel). Pregúntame antes de añadir cualquier otra herramienta o paquete.
 
 ## 8. Repo y seguridad
 

@@ -107,6 +107,10 @@ Los modelos se construyeron con `dbt run`: `dbt build` no queda en verde mientra
 
 **Coste total en BigQuery:** ~14,5 GB facturados (~1,4% de la cuota gratuita mensual de 1 TB), 3,1 GB de ellos en el proyecto por defecto de `gcloud`. Un `dbt build` completo: ~7,6 GB.
 
+## Limitación conocida
+
+- **Días con cero peticiones:** un ad unit sin peticiones en un día no genera fila en `mart_ad_yield_daily` (faltan 11 combinaciones de ad unit y día), así que P8 no lo detecta y las medias por día lo ignoran. Se resolvería con un date spine. No implementado.
+
 ## Pistas para la lección 1 (sin diagnosticar)
 
 - **Pico del 1 al 5 de agosto:** entre 61 k y 90 k peticiones diarias frente a unas 40 k desde el día 7, con eCPM también más alto (~1,26 frente a ~1,06).
