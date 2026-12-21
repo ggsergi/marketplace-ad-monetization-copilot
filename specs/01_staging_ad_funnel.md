@@ -49,7 +49,7 @@ tests/
 ## Fuentes
 - Source `raw` → database `adtech-auction-analytics`, schema `raw_product_analytics`.
 - Tablas: raw_ad_requests, raw_ad_bids, raw_ad_impressions, raw_ad_clicks.
-- Frescura: `loaded_at_field: loaded_at`, `warn_after: 24 hours`. Se espera WARN: los datos cubren del 02/08 al 30/09/2026, con una carga simulada por día en `loaded_at`. Es correcto.
+- Frescura: `loaded_at_field: loaded_at`, `warn_after: 24 hours`. Se espera WARN: los eventos van del 01/08 al 29/09/2026 y las cargas (`loaded_at`) del 02/08 al 30/09/2026 (D+1). Es correcto.
 
 ## Modelos y columnas
 **stg_ad_funnel__requests** — 1 fila por subasta
@@ -94,7 +94,7 @@ Cada modelo lleva en el YAML una `description` en inglés que empieza por su gra
 Staging no calcula ni filtra nada de esto; se documenta aquí para que los nombres y tipos de staging lo soporten.
 - **`billable_revenue`** = `clearing_price_cpm / 1000` si la subasta tiene impresión servida; **0** si no. Es el único "ingreso" oficial.
 - **`won_bid_value`** = `bid_price_cpm / 1000` de la puja `won`, aunque no haya impresión. Valor ganado, no cobrado.
-- **`unrendered_revenue_loss`** = `won_bid_value − billable_revenue`: ingreso perdido por pujas ganadas no servidas.
+- **`unrendered_revenue_loss`** = `won_bid_value` solo de las subastas ganadas SIN impresión (definición de la spec 02). La diferencia entre puja ganadora y clearing price es el descuento del segundo precio, no una pérdida.
 - Las ~158.700 pujas ganadas sin impresión (~5,4%) son una discrepancia a vigilar (métrica de salud), no ingreso.
 - Servida ≠ visible: `viewable_revenue` (solo `is_viewable = true`) se modela aparte si se necesita; no sustituye a `billable_revenue`.
 

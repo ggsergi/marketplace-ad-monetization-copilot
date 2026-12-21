@@ -27,13 +27,13 @@
 - Clics e impresiones se asignan al día de la petición (`request_date`).
 - En P1-P7, un valor NULL donde debería haber dato cuenta como fallo (la regla no se puede verificar).
 - "Posterior" en P5 y P6 es estricto: el mismo instante cuenta como fallo.
-- P8 compara con los días disponibles entre los 4 anteriores del mismo día de la semana. Un ad unit sin ninguna petición en un día no tiene fila, así que P8 no lo ve.
+- P8 empieza el día 8 de datos y usa los días disponibles entre los 7 anteriores. No ve las caídas por debajo de 500 peticiones ni los días sin ninguna petición (no tienen fila).
 - La conciliación de ingresos admite 0,01 USD de diferencia por redondeo de FLOAT64.
 - Como un test `error` que falla bloquea los modelos posteriores en `dbt build`, si falla alguno se usan `dbt run` y `dbt test` por separado para tener el informe completo.
 
 ---
 
-## Informe (21/12/2026) — pendiente de decisión de Sergi
+## Informe inicial (21/12/2026) — con las reglas originales
 
 Historias 2.1-2.6 implementadas. 16 tests: 13 pasan, 2 fallan (P3, P7) y 1 avisa (P8). No se ha corregido nada.
 Los modelos se construyeron con `dbt run`: `dbt build` no queda en verde mientras P3 y P7 fallen.
@@ -61,4 +61,28 @@ Los modelos se construyeron con `dbt run`: `dbt build` no queda en verde mientra
 
 **Tipo de subasta:** clearing = puja ganadora en el 1,65% de las impresiones. En el 100%, clearing = max(floor, segunda puja) + 0,01, con tope en la puja ganadora. Es segundo precio con floor; en el 34,87% manda el floor.
 
-**Coste del sprint:** ~4 GB facturados.
+**Coste hasta el informe:** ver la cifra corregida al final (la inicial, ~4 GB, no incluía las consultas de diagnóstico).
+
+## Decisiones de Sergi (21/12/2026)
+
+1. **P3:** 0,01-50 USD sigue en error para floor y precio final; para las pujas pasa a warn. Nuevo flag `is_outlier_bid` en int y fct (a nivel subasta: alguna puja > 50 USD). No se borra ninguna fila.
+2. **P7:** manda `is_viewable`, que es lo que paga el comprador. Pasa a warn y solo salta si en un día más del 1% de las visibles tiene `in_view_ms` < 1000. Sin métricas alternativas de visibilidad; discrepancia conocida (~0,5%).
+3. **P8:** mediana de los 7 días anteriores, solo ad unit-días con >= 500 peticiones, avisa desde ±40%.
+4. **Pico de agosto y crecimiento del tráfico:** no se excluye nada. Lo diagnostica Sergi en la lección 1.
+5. **`unrendered_revenue_loss`:** vale la definición de la spec 02 (solo subastas ganadas sin impresión). BRIEF y spec 01 actualizados. La diferencia entre puja ganadora y clearing price es el descuento del segundo precio, no una pérdida.
+6. **Fechas:** eventos del 01/08 al 29/09/2026; cargas del 02/08 al 30/09 (D+1). Corregido en la spec 01 y en el YAML de sources.
+
+## Resultado con las reglas nuevas
+
+| Test | Resultado | Filas |
+|---|---|---|
+| P3 floor y precio final (error) | Pasa | 0 |
+| P3 pujas (warn) | Avisa | 1 (la puja de 56,57 USD; 1 subasta con `is_outlier_bid`) |
+| P7 (warn) | Pasa | 0 (el peor día llega al 0,58%) |
+| P8 (warn) | Avisa | 14 de 707 ad unit-días |
+
+**P8:** 7 avisos del 08 al 15/08 son caídas (la mediana aún incluye el pico de agosto) y 7 del 12 al 15/09 son subidas de `au_053` y `au_054` (+48% a +74%).
+
+**Pendiente para cerrar el sprint:** `dbt build` completo (~7,5 GB, supera el límite de 5 GB: espera el OK de Sergi), push y retro.
+
+**Coste:** el 21/12 se han facturado ~8,9 GB del sprint 2: ~5,8 GB en `adtech-auction-analytics` y ~3,1 GB de consultas `bq` de diagnóstico que se lanzaron desde el proyecto por defecto de `gcloud`. Desde ahora se lanzan con `--project_id=adtech-auction-analytics`.

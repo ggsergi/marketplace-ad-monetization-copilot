@@ -41,7 +41,7 @@ Proyecto GCP `adtech-auction-analytics`, dataset `raw_product_analytics`. Grain 
 ## 3. Decisiones de negocio ya tomadas
 
 - **`billable_revenue`** = `clearing_price_cpm / 1000` si hay impresión servida; 0 si no. Es el único "ingreso" oficial.
-- **`won_bid_value`** = valor de la puja ganada aunque no se sirva. **`unrendered_revenue_loss`** = `won_bid_value − billable_revenue`.
+- **`won_bid_value`** = valor de la puja ganada aunque no se sirva. **`unrendered_revenue_loss`** = `won_bid_value` solo de las subastas ganadas SIN impresión (cota superior). La diferencia entre puja ganadora y clearing price es el descuento del segundo precio, no una pérdida.
 - Servida ≠ visible: `viewable_revenue` se modela aparte.
 - La moneda va siempre en el nombre de la columna cuando se conoce.
 - En la capa semántica solo `billable_revenue` se expone como "revenue", para que ni personas ni agentes sumen la métrica equivocada.
