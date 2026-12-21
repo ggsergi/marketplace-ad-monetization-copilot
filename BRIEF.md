@@ -84,7 +84,7 @@ raw (BigQuery) → staging → intermediate → marts (dbt) → análisis de pri
 | 1 | Repo + staging del embudo | Spec 01 implementada; tests pasando; freshness en WARN esperado |
 | 2 | Intermediate + marts | `fct_ad_auctions` y `mart_ad_yield_daily` con tests (incluida la detección de anomalías del dataset) y documentación |
 | 3 | Laboratorio de pricing I | Lecciones 1-3: puente de ingresos, curva de demanda y elasticidad, precio mínimo óptimo. Notebook + memo por lección |
-| 4 | Laboratorio de pricing II | Lecciones 4-5: segmentación de precios y precios dinámicos/estacionalidad. Lección de arquitectura de precios (destacados), con staging de `raw_listing_promotions` y `mart_listing_promotions_daily` |
+| 4 | Laboratorio de pricing II | Lecciones 4-5: segmentación de precios y precios dinámicos/estacionalidad. Lección 4b: arquitectura de precios (destacados), con staging de `raw_listing_promotions` y `mart_listing_promotions_daily` |
 | 5 | Laboratorio de pricing III | Lecciones 6-7: experimentación (potencia, IC, diferencias en diferencias) con los experimentos del dataset; business case final para dirección |
 | 6 (opcional) | Automatización con límites | Reglas para que un agente proponga cambios de floor dentro de límites y con aprobación humana. También opcionales: MetricFlow y catálogo de defectos inyectados |
 
