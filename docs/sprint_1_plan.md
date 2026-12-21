@@ -76,7 +76,7 @@ Intermediate y marts (sprint 2), staging de destacados (sprint 4) y las pregunta
 
 ---
 
-## Estado (21/12/2026)
+## Estado: sprint 1 CERRADO (21/12/2026)
 
 | # | Historia | Estado | Commit |
 |---|---|---|---|
@@ -85,7 +85,7 @@ Intermediate y marts (sprint 2), staging de destacados (sprint 4) y las pregunta
 | 1.3 | 4 modelos de staging | Hecha (4 vistas en `dbt_sergi_staging`) | b2ea2a1 |
 | 1.4 | YAML de modelos + tests genéricos | Hecha (20 de 20 tests pasan) | `test: ad funnel generic tests` |
 | 1.5 | Tests singulares | Hecha (2 de 2 pasan; ~0,88 GB) | `test: ad funnel singular tests` |
-| 1.6 | Build, validación y reporte | **Siguiente** | — |
+| 1.6 | Build, validación y reporte | Hecha (4 modelos y 22 tests en verde) | `docs: close sprint 1` |
 | 1.7 | README mínimo | Hecha | `docs: minimal README` |
 
 **Decisiones tomadas durante el sprint**
@@ -97,9 +97,38 @@ Intermediate y marts (sprint 2), staging de destacados (sprint 4) y las pregunta
 - Recuento staging = raw (criterio 3): consulta manual reportada, sin test nuevo.
 - `loaded_at` cubre del 02/08 al 30/09/2026 (carga diaria simulada); el WARN de freshness es el esperado.
 
-**Para retomar (historia 1.6)**
-1. `dbt build --select staging.ad_funnel` (~2,7 GB) y `dbt source freshness`.
-2. Comparar recuento de filas staging = raw y reportar cada test y recuento.
-
 **Pregunta resuelta**
 - Idioma de las `description`: en inglés, empezando por "One row per ...". Spec 01 actualizada.
+
+## Validación final (criterios de la spec 01)
+
+1. `dbt build --select staging.ad_funnel`: 4 modelos y 22 tests (20 genéricos + 2 singulares), todo en verde.
+2. `dbt source freshness`: WARN en las 4 tablas, ningún ERROR (esperado).
+3. Filas staging = raw:
+
+| Modelo | Raw | Staging |
+|---|---|---|
+| requests | 3.469.830 | 3.469.830 |
+| bids | 9.480.393 | 9.480.393 |
+| impressions | 2.761.078 | 2.761.078 |
+| clicks | 2.993 | 2.993 |
+
+## Retro
+
+**Qué salió bien**
+- El grain estaba verificado en la spec antes de escribir código: los 22 tests pasaron a la primera.
+- Preguntar antes de construir evitó rehacer: tipos raw (sin casts), región EU, `not_null` que faltaban.
+- Commits pequeños, uno por historia.
+
+**Qué ajustamos**
+- Motor: dbt Fusion en vez de dbt Core.
+- BRIEF v4: el foco pasa de copiloto con IA a laboratorio de pricing.
+- Spec 01: fechas reales de `loaded_at`, 3 `not_null` más y descripciones en inglés.
+- Coste de los tests: la estimación a ojo (< 1 GB) se quedó corta (1,84 GB los genéricos). Ahora se mide con dry run.
+- Regla nueva: por debajo de 5 GB se ejecuta sin preguntar y se reporta después.
+
+**Coste total en BigQuery** (GB facturados, `INFORMATION_SCHEMA.JOBS_BY_USER`, del 17 al 21/12/2026)
+- ~5,5 GB, ~0,5% de la cuota gratuita de 1 TB/mes: ~4,8 GB del sprint y ~0,7 GB de la verificación previa del grain.
+- Un `dbt build` completo del staging: ~2,7 GB.
+
+**Siguiente:** sprint 2, cuando Sergi escriba la spec 02.
