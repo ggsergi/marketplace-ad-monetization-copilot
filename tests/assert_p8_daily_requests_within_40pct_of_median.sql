@@ -1,6 +1,7 @@
 -- P8: daily requests of an ad unit deviate less than 40% from the median of its previous 7 days (0 rows = pass).
--- Only ad unit-days with at least 500 requests, from day 8 of data onwards.
--- Limitation: a drop below 500 requests is not checked.
+-- Only when that median is at least 500 requests, from day 8 of data onwards.
+-- The minimum applies to the median, not to the day, so collapses are detected.
+-- Limitation: a day with no requests at all has no row, so it is not checked.
 
 {{ config(severity='warn') }}
 
@@ -30,7 +31,6 @@ history as (
         on today.ad_unit_id = past.ad_unit_id
         and date_diff(today.request_date, past.request_date, day) between 1 and 7
     where today.request_date >= date_add(today.first_date, interval 7 day)
-        and today.requests >= 500
 
 )
 
@@ -41,4 +41,5 @@ select distinct
     median_requests,
     round(safe_divide(requests, median_requests) - 1, 3) as deviation
 from history
-where abs(safe_divide(requests, median_requests) - 1) >= 0.4
+where median_requests >= 500
+    and abs(safe_divide(requests, median_requests) - 1) >= 0.4

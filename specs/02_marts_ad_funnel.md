@@ -61,7 +61,7 @@ Agregar las pujas a nivel subasta ANTES de unir: n_bids, n_bidders (dsp_id disti
 | P5 | impresión posterior a la petición y como máximo 60 min después (si no, evento tardío) | warn |
 | P6 | clic posterior a la impresión | error |
 | P7 | en ningún día más del 1 % de las impresiones con `is_viewable = true` tiene `in_view_ms` < 1000 | warn |
-| P8 | peticiones diarias por ad unit a menos de ±40 % de la mediana de los 7 días anteriores (solo ad unit-días con ≥ 500 peticiones, desde el día 8 de datos) | warn |
+| P8 | peticiones diarias por ad unit a menos de ±40 % de la mediana de los 7 días anteriores (solo si esa mediana es ≥ 500 peticiones, desde el día 8 de datos) | warn |
 
 **Discrepancia conocida (P7):** ~0,5 % de las impresiones visibles tiene `in_view_ms` < 1000. Manda `is_viewable`, que es lo que paga el comprador; no se crean métricas alternativas de visibilidad.
 
