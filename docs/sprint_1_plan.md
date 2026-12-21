@@ -84,8 +84,8 @@ Intermediate y marts (sprint 2), staging de destacados (sprint 4) y las pregunta
 | 1.2 | Sources + freshness | Hecha (WARN en las 4 tablas) | 6a2eb9f |
 | 1.3 | 4 modelos de staging | Hecha (4 vistas en `dbt_sergi_staging`) | b2ea2a1 |
 | 1.4 | YAML de modelos + tests genéricos | Hecha (20 de 20 tests pasan) | `test: ad funnel generic tests` |
-| 1.5 | Tests singulares | **Siguiente** | — |
-| 1.6 | Build, validación y reporte | Pendiente | — |
+| 1.5 | Tests singulares | Hecha (2 de 2 pasan; ~0,88 GB) | `test: ad funnel singular tests` |
+| 1.6 | Build, validación y reporte | **Siguiente** | — |
 | 1.7 | README mínimo | Hecha | `docs: minimal README` |
 
 **Decisiones tomadas durante el sprint**
@@ -97,9 +97,9 @@ Intermediate y marts (sprint 2), staging de destacados (sprint 4) y las pregunta
 - Recuento staging = raw (criterio 3): consulta manual reportada, sin test nuevo.
 - `loaded_at` cubre del 02/08 al 30/09/2026 (carga diaria simulada); el WARN de freshness es el esperado.
 
-**Para retomar (historia 1.5)**
-1. Crear los 2 tests singulares de la spec 01 en `tests/`.
-2. Estimar bytes y avisar a Sergi antes de ejecutarlos.
+**Para retomar (historia 1.6)**
+1. `dbt build --select staging.ad_funnel` (~2,7 GB) y `dbt source freshness`.
+2. Comparar recuento de filas staging = raw y reportar cada test y recuento.
 
 **Pregunta resuelta**
 - Idioma de las `description`: en inglés, empezando por "One row per ...". Spec 01 actualizada.
