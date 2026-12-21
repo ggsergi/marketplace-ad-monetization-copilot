@@ -1,6 +1,6 @@
 sources:
   - name: raw
-    description: Synthetic raw data of a car marketplace (ads, listings, events, experiments). Covers 2026-08-02 to 2026-09-30, one simulated daily load in loaded_at.
+    description: Synthetic raw data of a car marketplace (ads, listings, events, experiments). Events from 2026-08-01 to 2026-09-29, loaded the next day (loaded_at from 2026-08-02 to 2026-09-30).
     database: adtech-auction-analytics
     schema: raw_product_analytics
 

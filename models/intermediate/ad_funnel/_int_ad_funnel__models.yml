@@ -9,6 +9,8 @@ models:
           - not_null
       - name: n_bidders
         description: Distinct DSPs that bid.
+      - name: is_outlier_bid
+        description: At least one bid of the auction is above 50 USD CPM. Flagged, never removed.
       - name: max_bid_cpm_usd
         description: Highest bid among non-timeout bids (below_floor bids included).
       - name: second_bid_cpm_usd

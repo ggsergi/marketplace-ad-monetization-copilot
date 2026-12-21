@@ -15,12 +15,16 @@ models:
         description: The auction has a served impression. Served does not mean viewable.
       - name: is_clicked
         description: The impression was clicked.
+      - name: is_viewable
+        description: Source of truth for viewability (what the buyer pays for). Null without an impression. Known discrepancy, about 0.5% of viewable impressions have in_view_ms under 1000.
+      - name: is_outlier_bid
+        description: At least one bid of the auction is above 50 USD CPM. Flagged, never removed.
       - name: billable_revenue_usd
         description: Only official revenue. Clearing price / 1000 if an impression was served, 0 otherwise.
       - name: won_bid_value_usd
         description: Winning bid / 1000, served or not, 0 without a winning bid. Not revenue.
       - name: unrendered_revenue_loss_usd
-        description: Winning bid / 1000 of won auctions without an impression. Upper bound, because it uses the bid and not the clearing price, which does not exist without an impression.
+        description: Winning bid / 1000 of won auctions without an impression. Upper bound, because it uses the bid and not the clearing price, which does not exist without an impression. The gap between winning bid and clearing price on served auctions is the second-price discount, not a loss.
       - name: viewable_revenue_usd
         description: Billable revenue of viewable impressions only.
 

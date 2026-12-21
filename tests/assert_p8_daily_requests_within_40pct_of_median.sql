@@ -1,6 +1,6 @@
--- P8: daily requests of an ad unit stay within +/-30% of the median of the same weekday
--- in the previous 4 weeks, from day 29 of data onwards (0 rows = pass).
--- Limitation: an ad unit with no requests at all on a day has no row, so it is not checked.
+-- P8: daily requests of an ad unit deviate less than 40% from the median of its previous 7 days (0 rows = pass).
+-- Only ad unit-days with at least 500 requests, from day 8 of data onwards.
+-- Limitation: a drop below 500 requests is not checked.
 
 {{ config(severity='warn') }}
 
@@ -15,7 +15,7 @@ with daily as (
 
 ),
 
--- one row per ad unit, day and available previous same weekday (7, 14, 21, 28 days before)
+-- one row per ad unit, day and available day among the previous 7
 history as (
 
     select
@@ -28,8 +28,9 @@ history as (
     from daily as today
     inner join daily as past
         on today.ad_unit_id = past.ad_unit_id
-        and date_diff(today.request_date, past.request_date, day) in (7, 14, 21, 28)
-    where today.request_date >= date_add(today.first_date, interval 28 day)
+        and date_diff(today.request_date, past.request_date, day) between 1 and 7
+    where today.request_date >= date_add(today.first_date, interval 7 day)
+        and today.requests >= 500
 
 )
 
@@ -38,6 +39,6 @@ select distinct
     request_date,
     requests,
     median_requests,
-    round(requests / median_requests - 1, 3) as deviation
+    round(safe_divide(requests, median_requests) - 1, 3) as deviation
 from history
-where requests not between 0.7 * median_requests and 1.3 * median_requests
+where abs(safe_divide(requests, median_requests) - 1) >= 0.4

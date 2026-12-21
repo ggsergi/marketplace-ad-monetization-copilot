@@ -19,6 +19,9 @@ aggregated as (
         countif(bid_status = 'timeout') as n_timeout_bids,
         countif(bid_status = 'below_floor') as n_below_floor_bids,
 
+        -- bids are flagged, never removed
+        coalesce(logical_or(bid_price_cpm > 50), false) as is_outlier_bid,
+
         -- two highest prices among non-timeout bids (ties keep both)
         array_agg(
             if(bid_status != 'timeout', bid_price_cpm, null)
@@ -45,6 +48,7 @@ select
     n_bidders,
     n_timeout_bids,
     n_below_floor_bids,
+    is_outlier_bid,
     top_bids[safe_offset(0)] as max_bid_cpm_usd,
     top_bids[safe_offset(1)] as second_bid_cpm_usd,
     winning_bid_id,

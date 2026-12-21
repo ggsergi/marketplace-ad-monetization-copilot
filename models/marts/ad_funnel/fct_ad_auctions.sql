@@ -60,6 +60,7 @@ joined as (
         impressions.impression_id is not null as is_rendered,
         clicks.click_id is not null as is_clicked,
         impressions.is_viewable,
+        coalesce(bids.is_outlier_bid, false) as is_outlier_bid,
 
         -- bid measures
         coalesce(bids.n_bids, 0) as n_bids,
