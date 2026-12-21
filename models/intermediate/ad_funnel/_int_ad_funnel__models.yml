@@ -1,0 +1,17 @@
+models:
+  - name: int_ad_funnel__bids_by_auction
+    description: One row per auction that received at least one bid. Bids aggregated to auction level.
+    columns:
+      - name: auction_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: n_bidders
+        description: Distinct DSPs that bid.
+      - name: max_bid_cpm_usd
+        description: Highest bid among non-timeout bids (below_floor bids included).
+      - name: second_bid_cpm_usd
+        description: Second highest bid among non-timeout bids. Equal to the highest bid when tied; null with fewer than two bids.
+      - name: winning_bid_cpm_usd
+        description: Price of the won bid. Null when no bid won.

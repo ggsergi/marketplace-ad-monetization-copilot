@@ -22,5 +22,7 @@ models:
       +materialized: view   # staging = rename/type only, no storage cost
     intermediate:
       +schema: intermediate
+      +materialized: view
     marts:
       +schema: marts
+      +materialized: table

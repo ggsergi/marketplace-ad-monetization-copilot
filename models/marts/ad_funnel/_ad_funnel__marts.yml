@@ -1,0 +1,58 @@
+models:
+  - name: fct_ad_auctions
+    description: One row per auction (= ad request), including auctions without bids. Full funnel from request to click.
+    columns:
+      - name: auction_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: has_bid
+        description: The auction received at least one bid.
+      - name: has_won_bid
+        description: The auction has a winning bid.
+      - name: is_rendered
+        description: The auction has a served impression. Served does not mean viewable.
+      - name: is_clicked
+        description: The impression was clicked.
+      - name: billable_revenue_usd
+        description: Only official revenue. Clearing price / 1000 if an impression was served, 0 otherwise.
+      - name: won_bid_value_usd
+        description: Winning bid / 1000, served or not, 0 without a winning bid. Not revenue.
+      - name: unrendered_revenue_loss_usd
+        description: Winning bid / 1000 of won auctions without an impression. Upper bound, because it uses the bid and not the clearing price, which does not exist without an impression.
+      - name: viewable_revenue_usd
+        description: Billable revenue of viewable impressions only.
+
+  - name: mart_ad_yield_daily
+    description: One row per ad unit and day (day of the ad request). Never average the ratios across rows, recompute them from their numerators and denominators.
+    columns:
+      - name: ad_unit_day_key
+        description: Primary key (ad_unit_id + request_date).
+        data_tests:
+          - unique
+          - not_null
+      - name: match_rate
+        description: Auctions won / requests. Demand.
+      - name: render_rate
+        description: Impressions / auctions won. Technical delivery.
+      - name: fill_rate
+        description: Impressions / requests. Overall result (match_rate x render_rate).
+      - name: ecpm_usd
+        description: Billable revenue / impressions x 1000.
+      - name: rpm_usd
+        description: Billable revenue / requests x 1000.
+      - name: bid_density
+        description: Bids / requests.
+      - name: timeout_rate
+        description: Timeout bids / bids.
+      - name: below_floor_rate
+        description: Below-floor bids / bids.
+      - name: viewability_rate
+        description: Viewable impressions / impressions.
+      - name: ctr
+        description: Clicks / impressions.
+      - name: avg_floor_cpm_usd
+        description: Average floor across requests. Weight it by requests to aggregate across rows.
+      - name: unrendered_revenue_loss_usd
+        description: Upper bound of the revenue lost on won auctions without an impression.
