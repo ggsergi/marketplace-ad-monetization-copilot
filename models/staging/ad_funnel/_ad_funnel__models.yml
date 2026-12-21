@@ -1,0 +1,86 @@
+models:
+  - name: stg_ad_funnel__requests
+    description: One row per auction (ad request).
+    columns:
+      - name: auction_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: requested_at
+        description: Timestamp of the ad request.
+        data_tests:
+          - not_null
+
+  - name: stg_ad_funnel__bids
+    description: One row per bid (0 to 13 bids per auction).
+    columns:
+      - name: bid_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: auction_id
+        description: Auction the bid belongs to.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ad_funnel__requests')
+                field: auction_id
+      - name: bid_status
+        description: Outcome of the bid.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [won, lost, below_floor, timeout]
+              config:
+                severity: error
+      - name: bid_price_cpm
+        description: Bid price as CPM. Currency not confirmed yet.
+
+  - name: stg_ad_funnel__impressions
+    description: One row per impression (0 or 1 per auction).
+    columns:
+      - name: impression_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: auction_id
+        description: Auction that served the impression. Unique, max 1 impression per auction.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ad_funnel__requests')
+                field: auction_id
+      - name: bid_id
+        description: Bid that served the impression.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ad_funnel__bids')
+                field: bid_id
+      - name: clearing_price_cpm
+        description: Clearing price as CPM. Currency not confirmed yet.
+
+  - name: stg_ad_funnel__clicks
+    description: One row per click (0 or 1 per impression).
+    columns:
+      - name: click_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: impression_id
+        description: Clicked impression. Unique, max 1 click per impression.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ad_funnel__impressions')
+                field: impression_id

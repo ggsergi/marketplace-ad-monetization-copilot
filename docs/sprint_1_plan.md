@@ -65,7 +65,7 @@ Qué es el proyecto, la pregunta de negocio, el stack y el estado ("work in prog
 ---
 
 ## Coste en BigQuery
-Staging son vistas: crearlas no escanea datos. El coste está en los tests (`unique`, `relationships`) y los recuentos. Estimación a ojo: < 1 GB por `dbt build` completo, dentro de la cuota gratuita. Haré un dry run / revisaré bytes antes de la primera ejecución y te aviso.
+Staging son vistas: crearlas no escanea datos. El coste está en los tests (`unique`, `relationships`) y los recuentos. Medido con dry run: los 20 tests genéricos escanean ~1,84 GB por ejecución (~0,2% de la cuota gratuita de 1 TB/mes).
 
 ## Riesgos
 - Tipos de las columnas raw distintos a lo esperado (p. ej. `dt` como STRING) → habría que castear; lo confirmo contigo antes.
@@ -83,8 +83,8 @@ Intermediate y marts (sprint 2), staging de destacados (sprint 4) y las pregunta
 | 1.1 | Esqueleto dbt + conexión | Hecha (`dbt debug` OK) | 97f57d8 |
 | 1.2 | Sources + freshness | Hecha (WARN en las 4 tablas) | 6a2eb9f |
 | 1.3 | 4 modelos de staging | Hecha (4 vistas en `dbt_sergi_staging`) | b2ea2a1 |
-| 1.4 | YAML de modelos + tests genéricos | **Siguiente** | — |
-| 1.5 | Tests singulares | Pendiente | — |
+| 1.4 | YAML de modelos + tests genéricos | Hecha (20 de 20 tests pasan) | `test: ad funnel generic tests` |
+| 1.5 | Tests singulares | **Siguiente** | — |
 | 1.6 | Build, validación y reporte | Pendiente | — |
 | 1.7 | README mínimo | Hecha | `docs: minimal README` |
 
@@ -97,10 +97,9 @@ Intermediate y marts (sprint 2), staging de destacados (sprint 4) y las pregunta
 - Recuento staging = raw (criterio 3): consulta manual reportada, sin test nuevo.
 - `loaded_at` cubre del 02/08 al 30/09/2026 (carga diaria simulada); el WARN de freshness es el esperado.
 
-**Para retomar (historia 1.4)**
-1. Crear `models/staging/ad_funnel/_ad_funnel__models.yml`: descripciones en inglés que empiezan por "One row per ..." y los tests de la tabla de la spec 01.
-2. `dbt parse` sin errores.
-3. Estimar bytes de los tests y avisar a Sergi antes de ejecutarlos.
+**Para retomar (historia 1.5)**
+1. Crear los 2 tests singulares de la spec 01 en `tests/`.
+2. Estimar bytes y avisar a Sergi antes de ejecutarlos.
 
 **Pregunta resuelta**
 - Idioma de las `description`: en inglés, empezando por "One row per ...". Spec 01 actualizada.
