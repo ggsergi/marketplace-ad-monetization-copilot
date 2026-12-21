@@ -20,7 +20,7 @@ renamed as (
         bid_status,
 
         -- measures
-        bid_price_cpm,  -- currency not confirmed yet (spec 01, open question 1)
+        bid_price_cpm,  -- USD (spec 02, decision 1)
         response_ms,
 
         -- time

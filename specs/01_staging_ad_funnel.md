@@ -99,5 +99,5 @@ Staging no calcula ni filtra nada de esto; se documenta aquí para que los nombr
 - Servida ≠ visible: `viewable_revenue` (solo `is_viewable = true`) se modela aparte si se necesita; no sustituye a `billable_revenue`.
 
 ## Preguntas abiertas (NO resolver en esta spec; las decide Sergi)
-1. Moneda de `bid_price_cpm` y `clearing_price_cpm`: no consta. ¿USD como el precio mínimo?
+1. Moneda de `bid_price_cpm` y `clearing_price_cpm`: **resuelta**, están en USD (spec 02, decisión 1).
 2. 202.600 subastas sin ninguna puja (~5,8%): cuentan en el denominador del fill rate como "sin demanda". Se analizará en un caso de estudio aparte.

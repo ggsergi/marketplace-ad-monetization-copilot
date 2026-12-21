@@ -10,4 +10,4 @@ fill rate or user experience, and how do we prove it with data?
 
 **Data:** 100% synthetic. No real or employer data is used.
 
-**Status:** work in progress: sprint 1 (staging of the ad funnel: request → bid → impression → click).
+**Status:** sprint 2 done, next: pricing lab.

@@ -23,7 +23,7 @@ renamed as (
         is_viewable,
 
         -- measures
-        clearing_price_cpm,  -- currency not confirmed yet (spec 01, open question 1)
+        clearing_price_cpm,  -- USD (spec 02, decision 1)
         in_view_ms,
 
         -- time

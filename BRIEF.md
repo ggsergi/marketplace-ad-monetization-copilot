@@ -36,7 +36,7 @@ Proyecto GCP `adtech-auction-analytics`, dataset `raw_product_analytics`. Grain 
 | raw_events | 1 por evento de producto | 6 M |
 | raw_experiments, raw_experiment_assignments | experimentos A/B | 7 / 215 k |
 
-**Hechos conocidos del dataset:** 202.600 subastas sin pujas (~5,8%); ~158.700 pujas ganadas sin impresión (~5,4%); 2,58 M de pujas por debajo del floor; 551 k pujas en timeout. El floor está en USD (`floor_cpm_usd`); la moneda de los demás precios está pendiente de confirmar.
+**Hechos conocidos del dataset:** 202.600 subastas sin pujas (~5,8%); ~158.700 pujas ganadas sin impresión (~5,4%); 2,58 M de pujas por debajo del floor; 551 k pujas en timeout. Todos los precios (floor, pujas y precio final) están en USD (ver spec 02, decisión 1).
 
 ## 3. Decisiones de negocio ya tomadas
 
@@ -102,4 +102,4 @@ raw (BigQuery) → staging → intermediate → marts (dbt) → análisis de pri
 
 ## 9. Siguiente tarea
 
-Retomar el sprint 1 donde quedó (historia 1.4: tests genéricos del `_ad_funnel__models.yml`). Antes de ejecutar tests, dar la estimación de bytes escaneados.
+Sprint 3, lección 1 del laboratorio de pricing: puente de ingresos. Esperar la spec de la lección, que escribe Sergi; no adelantar análisis. Pistas de partida en la retro de `docs/sprint_2_plan.md`.

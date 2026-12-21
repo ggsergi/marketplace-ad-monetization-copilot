@@ -37,7 +37,7 @@ models:
               config:
                 severity: error
       - name: bid_price_cpm
-        description: Bid price as CPM. Currency not confirmed yet.
+        description: Bid price as CPM. In USD.
 
   - name: stg_ad_funnel__impressions
     description: One row per impression (0 or 1 per auction).
@@ -65,7 +65,7 @@ models:
                 to: ref('stg_ad_funnel__bids')
                 field: bid_id
       - name: clearing_price_cpm
-        description: Clearing price as CPM. Currency not confirmed yet.
+        description: Clearing price as CPM. In USD.
 
   - name: stg_ad_funnel__clicks
     description: One row per click (0 or 1 per impression).
