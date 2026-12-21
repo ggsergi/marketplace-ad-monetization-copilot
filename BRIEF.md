@@ -1,4 +1,4 @@
-# Brief para Claude Code: Marketplace Ad Monetization Copilot (dbt + BigQuery + IA supervisada) — v4
+# Brief para Claude Code: Marketplace Ad Monetization — Pricing & Revenue Lab (v4)
 
 > Guarda este fichero como `BRIEF.md` en la raíz del repo y léelo antes de cada tarea.
 > Responde siempre en español. Escribe código, nombres de modelos, YAML y README en inglés.
@@ -52,12 +52,13 @@ Proyecto GCP `adtech-auction-analytics`, dataset `raw_product_analytics`. Grain 
 raw (BigQuery) → staging → intermediate → marts (dbt) → análisis de pricing (SQL + Python) → memos de decisión
 ```
 
-- **Motor:** dbt Fusion engine (local, sin dbt platform) + MetricFlow local en .venv Python 3.12. Fusion construye modelos y tests; MetricFlow se instala aparte en el sprint 3 (no soporta Python 3.14).
+- **Motor:** dbt Fusion engine (local, sin dbt platform) + MetricFlow local en .venv Python 3.12 (opcional, sprint 6). Fusion construye modelos y tests; MetricFlow se instalaría aparte (no soporta Python 3.14).
 - **Staging:** 1 modelo por tabla raw, mismo grain, solo renombrar/tipar. Materialización `view`.
 - **Intermediate:** agregar ANTES de unir (p. ej. pujas → subasta, clics → impresión).
 - **Marts:**
   - `fct_ad_auctions` — 1 fila por subasta con todo el embudo, `billable_revenue`, `won_bid_value` y `unrendered_revenue_loss`. Test `unique` en `auction_id`.
   - `mart_ad_yield_daily` — ad unit × día: requests, fill rate, impresiones, billable_revenue, eCPM, RPM, floor medio, bid density, viewability, timeout rate, unrendered rate.
+  - `mart_listing_promotions_daily` (sprint 4) — ingresos de destacados por producto y día.
 - **Análisis de pricing:** carpeta `analysis/` con un notebook de Python (o SQL) por lección del laboratorio, leyendo de los marts. Python en un `.venv` con Python 3.12.
 - **Memos de decisión:** carpeta `docs/memos/`, una página por lección: hallazgo, recomendación, riesgo y cómo se validaría con un experimento.
 - **Aparcado para el final (opcional):** capa semántica con MetricFlow, agente supervisado vía MCP y agente vendedor AdCP. No construir nada de esto salvo que Sergi lo pida.
@@ -67,7 +68,8 @@ raw (BigQuery) → staging → intermediate → marts (dbt) → análisis de pri
 - `unique`, `not_null`, `relationships` en todas las claves; `accepted_values` en estados.
 - Tests singulares de negocio (p. ej. máx. 1 puja `won` por subasta; `clearing_price <= winning_bid`).
 - Source freshness sobre `loaded_at`. Severidad `error` para integridad, `warn` para anomalías de negocio.
-- **Catálogo de defectos (sprint 5):** inyectar fallos a propósito en un dataset **separado** (`raw_product_analytics_defects`), nunca en el original: duplicados, carga tardía, precio en moneda equivocada, schema drift. Documentar en `docs/defect_catalog.md`: defecto, dónde, qué lo detecta y cómo se corrige.
+- **Detección de anomalías (sprint 2):** tests del mart que detectan las anomalías que ya trae el dataset.
+- **Catálogo de defectos (opcional, sprint 6):** inyectar fallos a propósito en un dataset **separado** (`raw_product_analytics_defects`), nunca en el original: duplicados, carga tardía, precio en moneda equivocada, schema drift. Documentar en `docs/defect_catalog.md`: defecto, dónde, qué lo detecta y cómo se corrige.
 - Documentación en YAML; cada modelo empieza su `description` con su grain.
 
 ## 6. Coste en BigQuery
@@ -80,11 +82,11 @@ raw (BigQuery) → staging → intermediate → marts (dbt) → análisis de pri
 | Sprint | Objetivo | Definition of Done |
 |---|---|---|
 | 1 | Repo + staging del embudo | Spec 01 implementada; tests pasando; freshness en WARN esperado |
-| 2 | Intermediate + marts | `fct_ad_auctions` y `mart_ad_yield_daily` con tests y documentación |
+| 2 | Intermediate + marts | `fct_ad_auctions` y `mart_ad_yield_daily` con tests (incluida la detección de anomalías del dataset) y documentación |
 | 3 | Laboratorio de pricing I | Lecciones 1-3: puente de ingresos, curva de demanda y elasticidad, precio mínimo óptimo. Notebook + memo por lección |
-| 4 | Laboratorio de pricing II | Lecciones 4-5: segmentación de precios y precios dinámicos/estacionalidad |
+| 4 | Laboratorio de pricing II | Lecciones 4-5: segmentación de precios y precios dinámicos/estacionalidad. Lección de arquitectura de precios (destacados), con staging de `raw_listing_promotions` y `mart_listing_promotions_daily` |
 | 5 | Laboratorio de pricing III | Lecciones 6-7: experimentación (potencia, IC, diferencias en diferencias) con los experimentos del dataset; business case final para dirección |
-| 6 (opcional) | Automatización con límites | Reglas para que un agente proponga cambios de floor dentro de límites y con aprobación humana |
+| 6 (opcional) | Automatización con límites | Reglas para que un agente proponga cambios de floor dentro de límites y con aprobación humana. También opcionales: MetricFlow y catálogo de defectos inyectados |
 
 **MVP presentable:** sprints 1–3 + README. Si falta tiempo, se recorta desde el final.
 
