@@ -23,6 +23,9 @@ Periodo: 01/08 a 29/09/2026. Datos sintéticos. Detalle y gráficos en `analysis
 - Crecen los usuarios (+43%) y las peticiones por usuario (+18%).
 - Los usuarios intensivos (200 peticiones o más en 14 días) no desaparecen tras el pico. Son el 11% de las peticiones antes y después del crecimiento, y el 17-18% del ingreso, con la misma viewability del 23%.
 - Entre el resto de usuarios, nuevos y antiguos tienen la misma viewability (65%) y un RPM parecido (0,79 y 0,81 USD).
+- Sin usuarios intensivos, las pujas por subasta bajan un 1,8% (de 2,68 a 2,63). La bajada se repite en escritorio (-2,2%), móvil (-1,7%) y tablet (-2,4%), y en los 18 ad units con volumen.
+- Esa bajada no se nota en el precio: el eCPM sube un 1,6% y el floor marca el precio en el 36,4% de las impresiones, frente al 36,8% de antes.
+- El peso del floor depende mucho del inventario: marca el precio en el 42% de las impresiones de móvil y en el 29% de las de escritorio. Por ad unit va del 24% (`au_056`) al 51% (`au_042`).
 
 **au_053 y au_054 (12-15/09)**
 - Frente a los mismos días de la semana anterior, las peticiones suben un 66% y un 69%, y los ingresos un 68% en ambas. El RPM no cambia (±1%). El control (`au_050` y `au_051`) sube un 10%.
