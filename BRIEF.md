@@ -1,4 +1,4 @@
-# Brief para Claude Code: Marketplace Ad Monetization Copilot (dbt + BigQuery + IA supervisada) — v3
+# Brief para Claude Code: Marketplace Ad Monetization Copilot (dbt + BigQuery + IA supervisada) — v4
 
 > Guarda este fichero como `BRIEF.md` en la raíz del repo y léelo antes de cada tarea.
 > Responde siempre en español. Escribe código, nombres de modelos, YAML y README en inglés.
@@ -8,17 +8,17 @@ Working agreements are in CLAUDE.local.md (not versioned)
 
 ## 1. Visión
 
-**Producto:** un copiloto de monetización para un marketplace de coches. Un agente de IA responde preguntas de negocio y propone acciones de yield, pero **solo a través de métricas gobernadas** (capa semántica), **dentro de límites** (guardrails) y **con aprobación humana** antes de actuar.
+**Producto:** un laboratorio de pricing y revenue management sobre la monetización publicitaria de un marketplace de coches. Datos limpios en dbt y, encima, análisis de decisiones de precio con recomendación de negocio.
 
-**Pregunta de negocio:** ¿dónde se pierde ingreso publicitario en el marketplace y qué palancas de yield lo recuperan sin dañar la experiencia del usuario?
+**Pregunta de negocio:** ¿qué estructura de precios mínimos (floors) maximiza el ingreso publicitario del marketplace sin hundir la ocupación ni la experiencia del usuario, y cómo lo demostramos con datos?
 
-**Qué demuestra:** modelado dbt (staging → intermediate → marts), capa semántica, calidad y gobernanza del dato, supervisión de agentes de IA, experimentación y criterio de negocio en monetización.
+**Qué demuestra:** criterio de pricing y revenue management (elasticidad, precio óptimo, segmentación, precios dinámicos), experimentación e inferencia causal, business cases comunicados a dirección, y una base de datos fiable en dbt.
 
 **Dos fuentes de ingreso del marketplace:**
 1. Publicidad programática (embudo petición → puja → impresión → clic).
 2. Destacados pagados por vendedores (`raw_listing_promotions`).
 
-**Fuera de alcance:** machine learning, tiempo real, datos reales, lado comprador (DSP) más allá de lo necesario para explicar la subasta.
+**Fuera de alcance:** machine learning complejo, tiempo real, datos reales.
 
 ## 2. Datos (ya existen; NO generar datos nuevos)
 
@@ -49,20 +49,18 @@ Proyecto GCP `adtech-auction-analytics`, dataset `raw_product_analytics`. Grain 
 ## 4. Arquitectura
 
 ```
-raw (BigQuery) → staging → intermediate → marts → semantic layer (MetricFlow) → agente (MCP) → guardrails + aprobación humana
+raw (BigQuery) → staging → intermediate → marts (dbt) → análisis de pricing (SQL + Python) → memos de decisión
 ```
 
 - **Motor:** dbt Fusion engine (local, sin dbt platform) + MetricFlow local en .venv Python 3.12. Fusion construye modelos y tests; MetricFlow se instala aparte en el sprint 3 (no soporta Python 3.14).
 - **Staging:** 1 modelo por tabla raw, mismo grain, solo renombrar/tipar. Materialización `view`.
-- **Intermediate:** agregar ANTES de unir (p. ej. pujas → subasta, clics → impresión). Nunca unir tablas con grains distintos sin agregar.
-- **Marts (borrador, se concreta en specs):**
-  - `fct_ad_auctions` — 1 fila por subasta con todo el embudo. Test `unique` en `auction_id`.
+- **Intermediate:** agregar ANTES de unir (p. ej. pujas → subasta, clics → impresión).
+- **Marts:**
+  - `fct_ad_auctions` — 1 fila por subasta con todo el embudo, `billable_revenue`, `won_bid_value` y `unrendered_revenue_loss`. Test `unique` en `auction_id`.
   - `mart_ad_yield_daily` — ad unit × día: requests, fill rate, impresiones, billable_revenue, eCPM, RPM, floor medio, bid density, viewability, timeout rate, unrendered rate.
-  - `mart_floor_analysis` — distribución de pujas por tramo de precio frente al floor (simulación tipo bid landscape).
-  - `mart_listing_promotions_daily` — ingresos de destacados por producto y día.
-- **Capa semántica:** métricas definidas en MetricFlow + `docs/metrics.md` (definición, numerador, denominador, exclusiones, owner).
-- **Agente copiloto (interno):** consulta solo métricas de la capa semántica, nunca SQL libre sobre tablas. Integración con un **servidor MCP propio y mínimo en Python que envuelve MetricFlow (`mf`) local**. Sin dbt platform.
-- **Agente vendedor (externo, sprint 6):** un agente de venta mínimo inspirado en **AdCP** (Advertising Context Protocol, construido sobre MCP) que describe el inventario del marketplace a agentes compradores usando las mismas métricas gobernadas. Leer la especificación pública de AdCP antes de implementarlo y proponer el alcance mínimo.
+- **Análisis de pricing:** carpeta `analysis/` con un notebook de Python (o SQL) por lección del laboratorio, leyendo de los marts. Python en un `.venv` con Python 3.12.
+- **Memos de decisión:** carpeta `docs/memos/`, una página por lección: hallazgo, recomendación, riesgo y cómo se validaría con un experimento.
+- **Aparcado para el final (opcional):** capa semántica con MetricFlow, agente supervisado vía MCP y agente vendedor AdCP. No construir nada de esto salvo que Sergi lo pida.
 
 ## 5. Calidad y gobernanza
 
@@ -81,16 +79,18 @@ raw (BigQuery) → staging → intermediate → marts → semantic layer (Metric
 
 | Sprint | Objetivo | Definition of Done |
 |---|---|---|
-| 1 | Repo + staging del embudo | Spec 01 implementada; `dbt build` en verde; freshness en WARN esperado; README mínimo |
-| 2 | Intermediate + marts | `fct_ad_auctions` y `mart_ad_yield_daily` con tests; staging de destacados |
-| 3 | Capa semántica | Métricas clave en MetricFlow + `docs/metrics.md`; consultas `mf query` funcionando |
-| 4 | Agente copiloto | Servidor MCP propio sobre MetricFlow; el agente responde solo vía capa semántica; 30 preguntas de evaluación con respuesta correcta |
-| 5 | Guardrails y fallos | Defectos inyectados y detectados; límites a recomendaciones de floor; registro de respuestas del agente |
-| 6 | Acción supervisada + agente vendedor AdCP + demo | Agente propone cambios de floor con justificación y aprobación; validación con los experimentos del dataset; agente vendedor AdCP mínimo; README de portafolio y vídeo de 3 min |
+| 1 | Repo + staging del embudo | Spec 01 implementada; tests pasando; freshness en WARN esperado |
+| 2 | Intermediate + marts | `fct_ad_auctions` y `mart_ad_yield_daily` con tests y documentación |
+| 3 | Laboratorio de pricing I | Lecciones 1-3: puente de ingresos, curva de demanda y elasticidad, precio mínimo óptimo. Notebook + memo por lección |
+| 4 | Laboratorio de pricing II | Lecciones 4-5: segmentación de precios y precios dinámicos/estacionalidad |
+| 5 | Laboratorio de pricing III | Lecciones 6-7: experimentación (potencia, IC, diferencias en diferencias) con los experimentos del dataset; business case final para dirección |
+| 6 (opcional) | Automatización con límites | Reglas para que un agente proponga cambios de floor dentro de límites y con aprobación humana |
 
-**MVP presentable:** sprints 1–3 + README. Si falta tiempo, se recorta desde el final (el agente vendedor AdCP es lo primero que se recorta).
+**MVP presentable:** sprints 1–3 + README. Si falta tiempo, se recorta desde el final.
 
-**Stack decidido:** dbt Fusion engine (local, sin dbt platform) + MetricFlow local en .venv Python 3.12, MCP propio en Python. Pregúntame antes de añadir cualquier otra herramienta.
+**Cómo funcionan los sprints 3-5:** Sergi aprende cada lección con su profesor (fuera del repo) y escribe una spec corta por lección. Claude Code implementa el notebook y los gráficos; Sergi escribe el memo de decisión. No adelantes análisis que no estén en una spec.
+
+**Stack decidido:** dbt Fusion (local, sin dbt platform) para modelos y tests; Python 3.12 en `.venv` para los análisis. Pregúntame antes de añadir cualquier otra herramienta o paquete.
 
 ## 8. Repo y seguridad
 
@@ -98,10 +98,6 @@ raw (BigQuery) → staging → intermediate → marts → semantic layer (Metric
 - `profiles.yml` y claves de cuenta de servicio NUNCA en el repo.
 - README como landing page al final: problema de negocio, arquitectura, decisiones y trade-offs, métricas, hallazgos, limitaciones y cómo ejecutarlo.
 
-## 9. Tu primera tarea
+## 9. Siguiente tarea
 
-**No construyas nada todavía.**
-1. Lee este brief y `specs/01_staging_ad_funnel.md`.
-2. Propón el plan del Sprint 1 (historias, estimación en horas y criterios de aceptación) en `docs/sprint_1_plan.md`.
-3. Pregúntame lo que necesites: versión de dbt, nombre del dataset destino de dbt y cualquier duda de la spec.
-4. Espera mi confirmación antes de escribir código.
+Retomar el sprint 1 donde quedó (historia 1.4: tests genéricos del `_ad_funnel__models.yml`). Antes de ejecutar tests, dar la estimación de bytes escaneados.
