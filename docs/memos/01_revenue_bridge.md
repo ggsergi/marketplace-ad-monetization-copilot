@@ -27,6 +27,12 @@ Periodo: 01/08 a 29/09/2026. Datos sintéticos. Detalle y gráficos en `analysis
 - Esa bajada no se nota en el precio: el eCPM sube un 1,6% y el floor marca el precio en el 36,4% de las impresiones, frente al 36,8% de antes.
 - El peso del floor depende mucho del inventario: marca el precio en el 42% de las impresiones de móvil y en el 29% de las de escritorio. Por ad unit va del 24% (`au_056`) al 51% (`au_042`).
 
+**Duplicación de demanda (sin usuarios intensivos)**
+- De 2,68 pujas por subasta, solo 2,20 son compradores (DSP) distintos: 1,22 pujas por comprador. En escritorio son 1,25 y en móvil 1,19.
+- La bajada de pujas por subasta con el crecimiento es menos duplicación (1,22 → 1,19), no menos compradores (2,20 → 2,21).
+- En el 27% de las subastas con pujas, un mismo DSP puja por dos o más SSP. Tras el crecimiento es el 25%.
+- Ningún SSP tiene demanda exclusiva: los 6 DSP llegan por los 3 SSP en ambos periodos. Dentro de cada subasta, entre el 78% y el 86% de las pujas ganadoras son de un DSP que en esa subasta solo pujó por ese SSP.
+
 **au_053 y au_054 (12-15/09)**
 - Frente a los mismos días de la semana anterior, las peticiones suben un 66% y un 69%, y los ingresos un 68% en ambas. El RPM no cambia (±1%). El control (`au_050` y `au_051`) sube un 10%.
 - Entre el 15/08 y el 11/09 la página de anuncio se sirvió con los layouts A, B y C. El C no tenía la posición `mid`, que es la de estos dos ad units. El salto coincide con su retirada.
