@@ -1,0 +1,40 @@
+# Memo 01: ¿qué mueve el ingreso publicitario?
+
+Periodo: 01/08 a 29/09/2026. Datos sintéticos. Detalle y gráficos en `analysis/01_revenue_bridge.ipynb`.
+
+## Hechos
+
+**El volumen explica casi todo.** En USD de ingreso facturable por día:
+
+| Comparación | Antes | Después | Volumen | Fill | Precio (eCPM) |
+|---|---|---|---|---|---|
+| Pico (01-05/08) → semana posterior (08-14/08) | 76,03 | 34,43 | -34,51 | -0,94 | -6,14 |
+| Crecimiento: 08-21/08 → 16-29/09 | 36,08 | 62,20 | +25,03 | +0,35 | +0,74 |
+
+**Pico de agosto**
+- El eCPM era más alto en el pico (1,26 frente a 1,07 USD) solo por mezcla: había más peso de ad units caros de escritorio. Los 21 ad units tenían un eCPM menor durante el pico que después.
+- 372 usuarios de escritorio (el 1,4%) hicieron el 54% de las peticiones y generaron el 66% del ingreso del pico (252 USD). Hicieron 200 peticiones o más cada uno en 5 días; el máximo en móvil fue 56.
+- La viewability de esos usuarios fue del 23%, frente al 65% del resto. Su CTR fue del 0,03%, frente al 0,13%.
+- Sin ellos no hay pico: 34.945 peticiones diarias, frente a 40.924 la semana siguiente.
+- El patrón es compatible con tráfico automatizado. Los datos no lo prueban ni identifican el origen.
+
+**Crecimiento de tráfico**
+- Las peticiones diarias suben un 69% y el ingreso un 72%. Match rate +0,5%, RPM +1,8%, pujas por subasta -1,9%.
+- Crecen los usuarios (+43%) y las peticiones por usuario (+18%).
+- Los usuarios intensivos (200 peticiones o más en 14 días) no desaparecen tras el pico. Son el 11% de las peticiones antes y después del crecimiento, y el 17-18% del ingreso, con la misma viewability del 23%.
+- Entre el resto de usuarios, nuevos y antiguos tienen la misma viewability (65%) y un RPM parecido (0,79 y 0,81 USD).
+
+**au_053 y au_054 (12-15/09)**
+- Frente a los mismos días de la semana anterior, las peticiones suben un 66% y un 69%, y los ingresos un 68% en ambas. El RPM no cambia (±1%). El control (`au_050` y `au_051`) sube un 10%.
+- Entre el 15/08 y el 11/09 la página de anuncio se sirvió con los layouts A, B y C. El C no tenía la posición `mid`, que es la de estos dos ad units. El salto coincide con su retirada.
+
+**Días sin peticiones**
+- Los 11 casos son de tres ad units de la página `compare`, que casi no tenía tráfico en agosto. Se esperaban 1,3 peticiones diarias como mucho.
+- Ingreso perdido estimado: 0,005 USD. Dos de los 11 días (01/08) no se pueden estimar porque no hay días anteriores.
+
+**Limitaciones**
+- El bridge muestra dónde se mueven los ingresos, no por qué. Además trata las palancas como independientes, aunque no lo son: un cambio de floor mueve el fill y el eCPM a la vez.
+- El corte de 200 peticiones por usuario es una elección del análisis. En el pico, con un corte de 60 el resultado es casi el mismo (387 usuarios, 54% de las peticiones).
+
+## Recomendación
+
