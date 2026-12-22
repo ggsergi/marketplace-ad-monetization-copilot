@@ -48,13 +48,13 @@ Periodo: 01/08 a 29/09/2026. Datos sintéticos. Detalle y gráficos en `analysis
 ## Recomendación
 
 **1. Prioridad alta: tratar el tráfico inválido (IVT) como un riesgo de confianza, no como ingreso.**
-El 54 % de las peticiones del pico de agosto procede de un grupo reducido de usuarios con comportamiento compatible con bots o scrapers, y este tráfico sigue representando el 17-18 % del ingreso diario. Los compradores ya lo están descontando: pujan menos por cada posición. El ingreso afectado (252 USD en el pico) está expuesto a devoluciones, pero el coste real es otro: recuperar la confianza de un comprador cuesta mucho más que perderla.
+El 54 % de las peticiones del pico de agosto procede de un grupo reducido de usuarios con comportamiento compatible con bots o scrapers, y este tráfico sigue representando el 17-18 % del ingreso diario. Durante el pico, el eCPM de cada posición fue menor que después. Hoy, en cambio, ese tráfico se paga más caro que el resto (eCPM de 1,59 frente a 1,02 USD), lo que aumenta la exposición a devoluciones. El ingreso afectado (252 USD en el pico) está expuesto a devoluciones, pero el coste real es otro: recuperar la confianza de un comprador cuesta mucho más que perderla.
 - Escalar a Producto e Ingeniería para identificar el origen y filtrar este tráfico (filtros de IVT del ad server y detección de bots en la web).
 - Informar de forma proactiva a los socios de demanda antes de que lo detecten en sus auditorías.
-- Añadir una alerta permanente de usuarios con un volumen anómalo de peticiones (test P9).
+- Añadir una alerta permanente de usuarios con un volumen anómalo de peticiones (propuesta de test P9, pendiente de spec).
 
 **2. Buena noticia: el crecimiento de tráfico es sano. Vigilar la calidad de la demanda.**
-Las peticiones crecen un 69 % y el ingreso un 72 %, con match rate, RPM, visibilidad y compradores únicos por subasta estables. El crecimiento viene de más usuarios y más páginas vistas por usuario.
+Las peticiones crecen un 69 % y el ingreso un 72 %, con match rate, RPM, visibilidad y compradores únicos por subasta estables. El crecimiento viene de más usuarios y más peticiones de anuncio por usuario.
 - Seguir los compradores únicos por subasta (no solo las pujas por subasta) y el % de subastas donde el floor marca el precio.
 - Antes de incorporar un nuevo SSP o reseller, medir qué demanda exclusiva aporta. Hoy los tres SSP dan acceso a los mismos compradores: añadir intermediarios aumentaría la duplicación de pujas, no la competencia real.
 
